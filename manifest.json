@@ -1,6 +1,6 @@
 {
     "name": "MT2SeedShare",
-    "version_number": "1.1.1",
+    "version_number": "1.1.2",
     "website_url": "https://github.com/mizukico/MT2-SeedsMod",
     "description": "MT2SeedShare: 本地导入/导出《怪物火车2》经典与灵魂开局种子，PC 与 iOS 互通；原生出发「种子」入口、结算「分享种子」、iOS 同款卡片界面与种子局进度沙盒。Local seed share/import for Monster Train 2 with iOS-compatible codes. Requires BepInEx 5.4.x.",
     "dependencies": [
