@@ -6,7 +6,7 @@
 
 **1.1.1 修复**：BepInEx 开启 `HideManagerGameObject` 时，出发菜单「种子」与结算「分享种子」点击后不出界面（日志 `entry-open-fail reason=no-overlay`）。面板查找改为优先使用 `Awake` 登记的静态实例，并加可检索隐藏对象的兜底；界面与功能本身与 1.1.0 相同。
 
-**1.1.2 修复**：灵魂模式用随机灵魂开局的对局，结算页「分享种子」曾报「重开灵魂含未解析的随机项」。原因是游戏把 `QuickRestartSouls` 原样保留为 `random` 占位（重开时重新随机，非确定），现在导出时丢弃这些占位、只写入已解析的开局灵魂，并在提示条说明；导入侧仍拒绝含 `random` 的种子。
+**1.1.3 修复**：经典结算页「分享种子」曾被原生「生成挑战」抢走点击而弹出系统挑战/种子生成（克隆按钮与原生按钮共用 inputType，原生输入分发先命中它）——现在先拦截种子按钮并打开种子面板、跳过原生分发；灵魂模式用随机灵魂开局时，「重开灵魂」里的 `random` 占位会按槽位固定为本局实际解析出的开局灵魂，种子完整确定（不丢弃、无随机项）；随机氏族/随机火种在开局时已由游戏解析为实际 ID 写回，同样正常导出。
 
 - 不触碰 PC/Steam 原生种子流程：不替换、不拦截游戏原生的种子生成、种子导入、RNG、新游戏流程或原生种子 UI；经典模式只额外提供「终局游戏概况导出」与「用户主动导入后本地开局」。
 - 不含任何联网、商店、云存档、遥测或官方分发逻辑；不包含 BepInEx 本体（仅发布 mod 本体，BepInEx 由 Thunderstore 依赖或自行安装）。
@@ -77,7 +77,7 @@
 
 ## 版本
 
-当前版本 **1.1.2**。历史与变更见 `CHANGELOG.md`（即 `更新.md`）。
+当前版本 **1.1.3**。历史与变更见 `CHANGELOG.md`（即 `更新.md`）。
 
 ## 错误反馈
 
@@ -162,7 +162,7 @@ Normal (non-seed) runs and all other progression paths are unaffected. The insta
 
 ## Version
 
-Current version **1.1.2**. See `CHANGELOG.md` for history.
+Current version **1.1.3**. See `CHANGELOG.md` for history.
 
 ## Feedback
 
