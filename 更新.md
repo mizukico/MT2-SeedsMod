@@ -1,5 +1,14 @@
 # 更新记录
 
+## 1.1.1（2026-12-25）— 修复两个入口点击后不出界面
+
+**出发菜单「种子」与游戏概况「分享种子」点击无反应（日志 `entry-open-fail reason=no-overlay`）。**
+
+- 根因：面板组件挂在 BepInEx 的 `BepInEx_Manager` 上；当 `BepInEx.cfg` 的 `HideManagerGameObject = true`（BepInEx 隐藏管理器 GameObject 的选项）时，该对象带 `HideFlags.HideAndDontSave`，Unity `Object.FindObjectOfType<MT2SeedShareOverlay>()` 会跳过它并返回 `null`，所以两个入口都打不开。1.0.13 的自绘入口按钮不走这个查找，旧版未暴露。
+- 修复：`MT2SeedShareOverlay.RequestOpen` 优先使用面板 `Awake` 时登记的静态实例 `_instance`；仍为空时依次用 `FindObjectOfType` 与 `Resources.FindObjectsOfTypeAll`（可检索隐藏对象）兜底，并记录 `entry-open ... via=instance|find|resources`。`MT2SeedSharePlugin.Awake` 查找已有面板也改用同一静态实例。
+- 出发/导入与结算/分享两处入口共用 `RequestOpen`，一处修复同时生效。
+- 版本号 `1.1.0 → 1.1.1`；其余功能、界面与沙盒无改动。
+
 ## 1.1.0（2026-12-25）— 对齐 iOS b31 端
 
 **界面 / 按钮 / 内容 / 沙盒全面对齐 iOS 端，发布形态改为 Thunderstore 的纯 mod 包。**
