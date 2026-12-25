@@ -1,11 +1,11 @@
 # 更新记录
 
-## 1.1.2（2026-12-25）— 修复随机灵魂开局导出报「重开灵魂含未解析的随机项」
+## 1.1.3（2026-12-25）— 修复经典结算被原生「生成挑战」抢点击；随机灵魂开局完整写入种子
 
-- 现象：灵魂模式用随机灵魂开局的对局，在游戏概况点「分享种子」报错「重开灵魂含未解析的随机项」，无法导出。
-- 根因：游戏在 `SaveManager.LoadSoulsFromStartingConditions` 里把已解析的开局灵魂写回 `Souls`（`SaveData.SetInitialSouls`），却把含 `random` 的原始列表原样写进 `QuickRestartSouls`（表示重开时再随机）。该列表每次加载都会用 `RngId.NonDeterministic` 重新随机，不能作为可复现的种子数据；导出校验把它当固定 ID 校验而拒绝。
-- 修复：`MT2SeedLauncher.BuildExport` 导出灵魂种子时丢弃「重开灵魂」中的 `random` 占位（保留已解析的 `Souls`，即本局实际开局灵魂），并在导出提示条写明「重开灵魂为随机抽取，不写入种子（不影响开局灵魂）」。导入侧继续拒绝含 `random` 的种子，避免导入后开局灵魂被重新随机。
-- 版本号 `1.1.1 → 1.1.2`；其余功能、界面与沙盒无改动。
+- 经典模式结算页点「分享种子」却弹出系统「是否使用当前游戏生成可分享的挑战？」：克隆的 `ShareSeedButton` 与原生 `Create Challenge Button` 共用同一 `inputType`，游戏 `RunSummaryScreen.ApplyScreenInput` 先判原生 `createChallengeButton.TryTrigger` 且只比对映射、不比对实际点击对象，于是经典局里处于激活状态的原生按钮先把点击吃掉（灵魂局该按钮隐藏，所以不触发）。现插件用 Harmony 前置钩子先行拦截：`RunSummaryScreen.ApplyScreenInput`（先 `TryTriggerSummary` 后 `RequestOpen(1)`、跳过原生分发）与 `StartRunOptionsDialog.TryTriggerButtons`（先 `TryTriggerStartRun` 后 `RequestOpen(0)`），与 iOS 源码补丁同逻辑；克隆按钮同时清除从模板复制来的 `onClick` 监听。PC 原生「生成挑战」原有行为不变，只是不会再抢种子按钮的点击。
+- 灵魂模式随机灵魂开局：游戏在 `SaveManager.LoadSoulsFromStartingConditions` 把已解析的开局灵魂写回 `Souls`，但把 `random` 占位原样留在 `QuickRestartSouls`（重开时会用 `RngId.NonDeterministic` 重新随机）。导出改为按槽位把 `QuickRestartSouls` 中的 `random` 替换为本局 `Souls` 里对应的实际灵魂 ID，不丢弃字段、不加警告提示——种子里的开局灵魂与重开灵魂都是确定 ID；导入侧仍拒绝含 `random` 的种子。
+- 随机氏族/随机火种：开局时游戏已把解析出的实际 ID 写回 `StartingConditions`（`randomId` 仅作记录），导出会写实际 ID 并清掉随机标记，不会报错。
+- 版本号 `1.1.1 → 1.1.3`（1.1.2 的临时“丢弃 random 重开灵魂 + 提示”做法作废）。
 
 ## 1.1.1（2026-12-25）— 修复两个入口点击后不出界面
 
