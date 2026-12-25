@@ -1,0 +1,7 @@
+{
+    "name": "MT2SeedShare",
+    "version_number": "1.1.0",
+    "website_url": "https://github.com/mizukico/MT2-SeedsMod",
+    "description": "Local classic / soul opening-seed share for Monster Train 2 (PC), aligned with the iOS build: native Depart '种子' button + RunSummary '分享种子' button, compact card UI (same layout/palette/styles/copy as iOS), MT2C1./MT2S1. text codes and .mt2seed files, and the same seed-run progression sandbox. No network, no leaderboard, native Steam seeding untouched. Requires BepInEx 5.4.x (not bundled).",
+    "dependencies": []
+}
